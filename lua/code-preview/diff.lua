@@ -208,8 +208,8 @@ local function apply_inline_highlights(config)
   vim.api.nvim_set_hl(0, "ClaudeDiffInlineRemoved", resolve_hl(hl.removed) or { bg = "#4c2e2e" })
   vim.api.nvim_set_hl(0, "ClaudeDiffInlineAddedText", resolve_hl(hl.added_text) or { bg = "#3a6e3a" })
   vim.api.nvim_set_hl(0, "ClaudeDiffInlineRemovedText", resolve_hl(hl.removed_text) or { bg = "#6e3a3a" })
-  vim.api.nvim_set_hl(0, "ClaudeDiffInlineAddedSign", { fg = "#73e896", bold = true })
-  vim.api.nvim_set_hl(0, "ClaudeDiffInlineRemovedSign", { fg = "#f47070", bold = true })
+  vim.api.nvim_set_hl(0, "ClaudeDiffInlineAddedSign", resolve_hl(hl.added_sign) or { fg = "#73e896", bold = true })
+  vim.api.nvim_set_hl(0, "ClaudeDiffInlineRemovedSign", resolve_hl(hl.removed_sign) or { fg = "#f47070", bold = true })
 end
 
 -- Compute character-level diff between two lines, returns list of {start, end} changed ranges

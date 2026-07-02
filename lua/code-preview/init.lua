@@ -59,6 +59,8 @@ local default_config = {
       removed      = { bg = "#4c2e2e" },
       added_text   = { bg = "#3a6e3a" },
       removed_text = { bg = "#6e3a3a" },
+      added_sign   = { fg = "#73e896", bold = true },
+      removed_sign = { fg = "#f47070", bold = true },
     },
   },
 }

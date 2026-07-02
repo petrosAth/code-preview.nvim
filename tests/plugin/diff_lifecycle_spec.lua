@@ -30,12 +30,23 @@ describe("diff highlights configured as strings", function()
     vim.api.nvim_set_hl(0, "TestLinkTargetTwo", { fg = "#00ff00" })
   end)
 
-  it("accepts a highlight-group-name string for highlights.inline.*", function()
+  -- Covers all six highlights.inline.* keys in one show_diff call — matches
+  -- real usage, since a user configures all of them upfront in setup().
+  it("accepts a highlight-group-name string for every highlights.inline.* key", function()
     local orig = tmp_file("hl_inline_orig.txt", "line one\nline two")
     local prop = tmp_file("hl_inline_prop.txt", "line one\nline TWO")
 
     local ok, err = pcall(function()
-      with_highlights({ inline = { added = "TestLinkTarget" } }, function()
+      with_highlights({
+        inline = {
+          added = "TestLinkTarget",
+          removed = "TestLinkTarget",
+          added_text = "TestLinkTarget",
+          removed_text = "TestLinkTarget",
+          added_sign = "TestLinkTarget",
+          removed_sign = "TestLinkTarget",
+        },
+      }, function()
         local diff_cfg = require("code-preview").config.diff
         local saved_layout = diff_cfg.layout
         diff_cfg.layout = "inline"
@@ -46,8 +57,16 @@ describe("diff highlights configured as strings", function()
     assert.is_true(ok, tostring(err))
     assert.is_true(diff.is_open())
 
-    local hl = vim.api.nvim_get_hl(0, { name = "ClaudeDiffInlineAdded" })
-    assert.equals("TestLinkTarget", hl.link)
+    for _, name in ipairs({
+      "ClaudeDiffInlineAdded",
+      "ClaudeDiffInlineRemoved",
+      "ClaudeDiffInlineAddedText",
+      "ClaudeDiffInlineRemovedText",
+      "ClaudeDiffInlineAddedSign",
+      "ClaudeDiffInlineRemovedSign",
+    }) do
+      assert.equals("TestLinkTarget", vim.api.nvim_get_hl(0, { name = name }).link, name)
+    end
 
     diff.close_diff()
     os.remove(orig)
