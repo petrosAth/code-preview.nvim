@@ -149,6 +149,15 @@ keys                Set any entry to false to skip that binding, or
                         vim.keymap.set("n", "<leader>x",
                           "<Plug>(CodePreviewCloseAll)")
 <
+                                            *code-preview-config-highlights*
+highlights          Each leaf value (current.*, proposed.*, inline.* —
+                    including the added_sign/removed_sign sign-column
+                    colors) may be either a table passed directly to
+                    |nvim_set_hl()|, or a bare string naming an existing
+                    highlight group to link to (e.g. `added = "DiffAdd"`).
+                    Re-running `setup()` with a changed string value
+                    updates the link immediately.
+
 ==============================================================================
 4. COMMANDS                                             *code-preview-commands*
 
